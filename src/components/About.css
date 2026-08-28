@@ -1,0 +1,853 @@
+/* ============================================================
+   About Section — ID badge / dossier card style
+   ============================================================ */
+
+.about {
+  padding: 100px 0;
+  position: relative;
+}
+
+.about::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(192, 135, 124, 0.07), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(179, 137, 74, 0.05), transparent 45%);
+  pointer-events: none;
+}
+
+.about-card {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 36px;
+  align-items: stretch;
+}
+
+/* —— Left column —— */
+.about-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%;
+  position: relative;
+}
+
+/* —— ID Badge —— */
+.about-badge {
+  position: relative;
+  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-soft) 100%);
+  border: 2px solid var(--border-hover);
+  border-radius: 24px;
+  padding: 32px 24px 24px;
+  box-shadow:
+    0 8px 0 rgba(179, 137, 74, 0.10),
+    0 24px 60px rgba(43, 38, 34, 0.14),
+    0 0 0 1px rgba(255, 255, 255, 0.6) inset,
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+}
+
+.about-badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.about-badge-hole {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border-hover);
+  box-shadow: inset 0 2px 6px rgba(43, 38, 34, 0.22);
+  z-index: 3;
+}
+
+.about-badge-lanyard {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 110px;
+  background: linear-gradient(90deg, #c0877c, #d4a57a 45%, #e8c3a8 55%, #c0877c);
+  border-radius: 0 0 6px 6px;
+  z-index: 1;
+  box-shadow:
+    0 6px 14px rgba(43, 38, 34, 0.18),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.about-badge-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.about-badge-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.about-badge-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+
+.about-badge-smiley {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: conic-gradient(from 180deg, #c9a86b, #c0877c, #e2b7b0, #9ab5aa, #c9a86b);
+  font-size: 18px;
+  color: var(--bg);
+}
+
+.about-badge-photo {
+  width: 100%;
+  aspect-ratio: 1 / 0.95;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(192, 135, 124, 0.10), rgba(179, 137, 74, 0.08));
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.about-badge-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(192, 135, 124, 0.14), transparent 60%);
+  pointer-events: none;
+}
+
+.about-badge-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: saturate(1.05) contrast(1.02);
+}
+
+.about-badge-welcome {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 12px;
+}
+
+.about-badge-welcome-en {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1;
+}
+
+.about-badge-welcome-cn {
+  font-size: 12px;
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+}
+
+.about-badge-name {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.about-badge-name strong {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.about-badge-name span {
+  font-size: 9px;
+  font-family: var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.about-badge-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.about-badge-tags span {
+  font-size: 10px;
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  background: var(--bg-soft);
+}
+
+.about-badge-barcode {
+  position: absolute;
+  bottom: 14px;
+  right: 20px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  opacity: 0.6;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* —— Contact panel (left column) —— */
+.about-contact-panel {
+  padding: 20px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 12px;
+  box-shadow: 0 20px 50px rgba(43, 38, 34, 0.08);
+}
+
+.about-contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-contact-label {
+  font-size: 9px;
+  font-family: var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.about-contact-value {
+  font-size: 13px;
+  color: var(--text-dim);
+  transition: color 0.25s var(--ease);
+}
+
+.about-contact-value:hover {
+  color: var(--accent);
+}
+
+/* —— Row 1: Education + Honors (left column) + Experience (right column) —— */
+.about-experience-edu-row {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 0;
+}
+
+/* Left column wrapper: Education (top) + Honors (bottom) */
+.about-experience-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  height: 100%;
+}
+
+/* Education 与 Experience 标题对齐：统一标题区高度 */
+.about-experience-edu-row .about-section-title {
+  min-height: 38px;
+  align-items: center;
+}
+
+/* —— Honors card (under Education, same left column) —— */
+.about-honors-section {
+  margin-top: auto;
+  margin-bottom: 0;
+  padding: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(43, 38, 34, 0.08);
+}
+
+.about-honors-section .about-section-title {
+  margin-bottom: 16px;
+}
+
+.about-honor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.about-honor-item {
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.about-honor-item:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(43, 38, 34, 0.06);
+}
+
+.about-honor-year {
+  font-size: 10px;
+  font-family: var(--mono);
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.about-honor-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+/* —— About Content —— */
+.about-content {
+  position: relative;
+  padding-top: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.about-content-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.about-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.about-bracket {
+  font-size: 44px;
+  font-weight: 200;
+  color: var(--border-hover);
+  line-height: 1;
+}
+
+.about-title {
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.about-roles {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+}
+
+.about-greeting {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.about-greeting-tag {
+  font-size: 11px;
+  font-family: var(--mono);
+  color: var(--accent);
+  padding: 5px 10px;
+  border: 1px solid var(--accent-soft);
+  border-radius: 6px;
+  background: var(--accent-soft);
+}
+
+.about-greeting h3 {
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.about-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.about-bio p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-dim);
+  font-weight: 300;
+}
+
+.about-bio strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* —— Section titles —— */
+.about-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.about-section-title span:last-child {
+  font-size: 11px;
+  font-weight: 400;
+  font-family: var(--mono);
+  color: var(--text-faint);
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+}
+
+/* —— Experience timeline —— */
+.about-experience {
+  margin-bottom: 36px;
+}
+
+.about-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+}
+
+.about-timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--border), var(--border-hover), var(--border));
+}
+
+.about-timeline-item {
+  display: flex;
+  gap: 16px;
+  position: relative;
+  padding-left: 24px;
+}
+
+.about-timeline-dot {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+
+.about-timeline-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.about-timeline-meta strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.about-timeline-meta span {
+  font-size: 11px;
+  font-family: var(--mono);
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+/* Left side: role + org stack */
+.about-timeline-meta-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.about-timeline-org {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-dim);
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: var(--sans, inherit);
+  white-space: normal;
+}
+
+.about-timeline-period {
+  font-size: 11px;
+  font-family: var(--mono);
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  padding: 3px 8px;
+  background: var(--accent-soft);
+  border-radius: 6px;
+  align-self: flex-start;
+}
+
+.about-timeline-main p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-dim);
+  font-weight: 300;
+  margin-top: 4px;
+}
+
+/* Bulleted list with bold sub-title + description (for Experience) */
+.about-timeline-bullets {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.about-timeline-bullets li {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-dim);
+  font-weight: 300;
+  position: relative;
+  padding-left: 12px;
+}
+
+.about-timeline-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.7;
+}
+
+.about-timeline-bullets li strong {
+  color: var(--text);
+  font-weight: 600;
+  margin-right: 2px;
+}
+
+/* —— Education (row 1, left column, no card chrome so title aligns with Experience) —— */
+.about-education {
+  margin-bottom: 0;
+}
+
+.about-education .about-section-title {
+  margin-bottom: 16px;
+}
+
+.about-education .about-timeline::before {
+  background: linear-gradient(180deg, var(--border-hover), var(--accent-soft), var(--border-hover));
+}
+
+.about-timeline-item--edu .about-timeline-dot {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* —— Education: GPA badge —— */
+.about-edu-gpa {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.about-edu-gpa-label {
+  font-size: 10px;
+  font-family: var(--mono);
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-edu-gpa-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 10px;
+  border-radius: 100px;
+  letter-spacing: 0.01em;
+}
+
+/* —— Education: Course tags —— */
+.about-edu-courses {
+  margin-top: 10px;
+}
+
+.about-edu-courses-label {
+  font-size: 10px;
+  font-family: var(--mono);
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.about-edu-courses-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.about-edu-course-tag {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-dim);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 6px;
+  line-height: 1.4;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.about-edu-course-tag:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.about-timeline-item--todo .about-timeline-meta strong {
+  color: var(--accent);
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+.about-timeline-item--todo .about-timeline-main p {
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+/* —— Filming & Editing (bottom row, alongside Honors) —— */
+.about-video-section {
+  margin-top: auto;
+  margin-bottom: 0;
+  padding: 20px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(43, 38, 34, 0.08);
+}
+
+.about-video-section .about-section-title {
+  margin-bottom: 14px;
+}
+
+.about-video-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.about-video-card {
+  padding: 10px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: none;
+}
+
+.about-video-num {
+  font-size: 10px;
+  font-family: var(--mono);
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  min-width: 20px;
+}
+
+.about-video-card strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  margin-right: 4px;
+}
+
+.about-video-card span {
+  font-size: 11px;
+  color: var(--text-faint);
+  line-height: 1.4;
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* —— Responsive —— */
+@media (max-width: 1400px) {
+  .about-card {
+    grid-template-columns: 300px 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .about-card {
+    grid-template-columns: 280px 1fr;
+    gap: 36px;
+  }
+
+  .about-experience-edu-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .about-card {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .about-left {
+    display: grid;
+    grid-template-columns: minmax(260px, 360px) 1fr;
+    align-items: start;
+    gap: 24px;
+  }
+
+  .about-video-section {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .about-honors-section {
+    margin-top: 0;
+  }
+
+  .about-honor-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-badge {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .about-badge-lanyard {
+    display: none;
+  }
+
+  .about-contact-panel {
+    max-width: 360px;
+  }
+
+  .about-content {
+    display: block;
+  }
+
+  .about-header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .about-greeting {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .about {
+    padding: 80px 0;
+  }
+
+  .about-left {
+    grid-template-columns: 1fr;
+  }
+
+  .about-badge {
+    padding: 32px 24px 24px;
+  }
+
+  .about-contact-panel {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-header {
+    gap: 16px;
+  }
+
+  .about-bracket {
+    font-size: 40px;
+  }
+
+  .about-timeline-meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .about-video-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-honor-grid {
+    grid-template-columns: 1fr;
+  }
+}

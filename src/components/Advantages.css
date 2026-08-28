@@ -1,0 +1,181 @@
+/* ============================================================
+   Advantages Section — Software & tool skills
+   ============================================================ */
+
+.advantages {
+  padding: 120px 0;
+  position: relative;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+/* Subtle radial glow */
+.advantages::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 400px;
+  background: radial-gradient(ellipse at top, rgba(192, 135, 124, 0.06), transparent 70%);
+  pointer-events: none;
+}
+
+.advantages-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  position: relative;
+  z-index: 1;
+}
+
+.advantages-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.advantages-header .section-label {
+  justify-content: center;
+}
+
+.advantages-heading {
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-top: 16px;
+}
+
+.advantages-heading em {
+  font-style: normal;
+  font-weight: 200;
+  color: var(--text-dim);
+}
+
+.advantages-desc {
+  max-width: 540px;
+  margin: 20px auto 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-faint);
+  font-weight: 300;
+}
+
+/* —— Grid —— */
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(260px, 1fr));
+  gap: 20px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+/* —— Card —— */
+.adv-card {
+  position: relative;
+  padding: 28px 24px 24px;
+  border-radius: 16px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card);
+  transition: all 0.4s var(--ease);
+  overflow: hidden;
+}
+
+.adv-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+.adv-card:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-elevated);
+  transform: translateY(-3px);
+}
+
+.adv-card:hover::before {
+  opacity: 1;
+}
+
+.adv-card-num {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.adv-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(192, 135, 124, 0.10);
+  border: 1px solid rgba(192, 135, 124, 0.16);
+  margin-bottom: 20px;
+  transition: all 0.4s var(--ease);
+}
+
+.adv-card:hover .adv-card-icon {
+  background: rgba(192, 135, 124, 0.16);
+  border-color: rgba(192, 135, 124, 0.30);
+  box-shadow: 0 0 20px rgba(192, 135, 124, 0.14);
+}
+
+.adv-card-icon svg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+}
+
+.adv-card-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.adv-card-title-en {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-faint);
+  letter-spacing: 0.02em;
+}
+
+.adv-card-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-faint);
+  font-weight: 300;
+}
+
+/* —— Responsive —— */
+@media (max-width: 1024px) {
+  .advantages-grid {
+    grid-template-columns: repeat(2, minmax(260px, 1fr));
+    max-width: 660px;
+  }
+}
+
+@media (max-width: 640px) {
+  .advantages-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+}
