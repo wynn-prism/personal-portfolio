@@ -16,3 +16,11 @@ venv_test
 # misc
 .DS_Store
 vite.config.js.timestamp-*.mjs
+
+# raw video sources (uploaded to Cloudflare R2, never deployed)
+raw-videos/
+
+# local env files (keep .env.example tracked)
+.env
+.env.local
+.env.*.local

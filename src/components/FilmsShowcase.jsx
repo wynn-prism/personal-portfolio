@@ -2,10 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { useReveal } from '../hooks/useReveal.js'
 import './FilmsShowcase.css'
 
+// 视频走 Cloudflare R2 外链：构建时由环境变量 VITE_R2_BASE 注入（见 .env.example）。
+// 本地预览未配置时，可在根目录 .env.local 写入 VITE_R2_BASE=https://你的bucket公开地址
+const R2_BASE = import.meta.env.VITE_R2_BASE || ''
+
 const films = [
   {
     id: '01',
-    src: '/videos/film-01-tanxiang.mp4',
+    file: 'film-01-tanxiang.mp4',
     type: 'video/mp4',
     poster: '/films/film-01-poster.jpg',
     title: '《探乡》',
@@ -15,7 +19,7 @@ const films = [
   },
   {
     id: '02',
-    src: '/videos/film-02-qingganbianma.mp4',
+    file: 'film-02-qingganbianma.mp4',
     type: 'video/mp4',
     poster: '/films/film-02-poster.jpg',
     title: '情感编码',
@@ -25,7 +29,7 @@ const films = [
   },
   {
     id: '03',
-    src: '/videos/film-03-catsea.mp4',
+    file: 'film-03-catsea.mp4',
     type: 'video/mp4',
     poster: '/films/film-03-poster.jpg',
     title: '猫，看海！',
@@ -35,7 +39,7 @@ const films = [
   },
   {
     id: '04',
-    src: '/videos/film-04-kecheng-ae.mp4',
+    file: 'film-04-kecheng-ae.mp4',
     type: 'video/mp4',
     poster: '/films/film-04-poster.jpg',
     title: '课程作业 & AE 合集',
@@ -46,9 +50,10 @@ const films = [
 ]
 
 // 海报常驻显示，进入视口且悬停时才挂载 <video> 播放，避免首屏对巨型视频发起请求
-function FilmMedia({ src, type, poster }) {
+function FilmMedia({ file, type, poster }) {
   const [ref, visible] = useReveal(0.05)
   const [hover, setHover] = useState(false)
+  const src = `${R2_BASE}/${file}`
   return (
     <div
       ref={ref}
@@ -129,7 +134,7 @@ export default function FilmsShowcase() {
               tabIndex={0}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(i) } }}
             >
-              <FilmMedia src={film.src} type={film.type} poster={film.poster} />
+              <FilmMedia file={film.file} type={film.type} poster={film.poster} />
               <div className="film-card-overlay" />
               <span className="film-card-label">FILM {film.id}</span>
               <h4 className="film-card-title">{film.title}</h4>
@@ -170,7 +175,7 @@ export default function FilmsShowcase() {
           <div className="film-lightbox-content" onClick={(e) => e.stopPropagation()}>
             <video
               ref={lightboxVideoRef}
-              src={films[lightbox].src}
+              src={`${R2_BASE}/${films[lightbox].file}`}
               poster={films[lightbox].poster}
               controls
               autoPlay
