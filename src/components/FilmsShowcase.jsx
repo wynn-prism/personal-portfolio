@@ -75,7 +75,7 @@ function FilmMedia({ file, type, poster }) {
           loop
           playsInline
           autoPlay
-          preload="auto"
+          preload="metadata"
         />
       )}
     </div>

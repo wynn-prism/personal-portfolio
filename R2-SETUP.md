@@ -86,6 +86,38 @@ wrangler r2 object put portfolio-videos/film-04-kecheng-ae.mp4 --file=raw-videos
 
 ---
 
+## 速度优化（已上线但加载慢时看这节）
+
+视频能播但慢，根因通常是两条：**① R2 里放的是原始全画质大文件（film-01 ≈240MB、film-02 ≈178MB）；② 没给 R2 自定义域加缓存规则，每次都从源站实时拉。**
+
+### A. 用轻量版覆盖上传（最直接，砍掉 3/4 体积）
+仓库里已备好转码脚本产物 `r2-optimized/`（`film-01`/`film-02` 压到 720p，画质几乎无损、体积约 1/4）。
+> 若 `r2-optimized/` 不存在或想重压，用 ffmpeg：
+> ```bash
+> ffmpeg -i raw-videos/film-01-tanxiang.mp4 -vf scale=-2:720 -c:v libx264 -crf 26 -preset faster -profile:v main -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 96k -ac 2 r2-optimized/film-01-tanxiang.mp4 -y
+> # film-02 同理
+> ```
+覆盖上传（文件名不变，前端无需改）：
+```bash
+wrangler r2 object put portfolio-videos/film-01-tanxiang.mp4 --file=r2-optimized/film-01-tanxiang.mp4
+wrangler r2 object put portfolio-videos/film-02-qingganbianma.mp4 --file=r2-optimized/film-02-qingganbianma.mp4
+```
+（film-03 6.7MB / film-04 33.8MB 本来就不大，可不改）
+
+### B. 加 Cloudflare 缓存规则（让重复访问秒开）
+1. Cloudflare 控制台 → **规则 → 缓存规则** → 创建规则
+2. 条件：主机名 **等于 `wynnprism.dpdns.org`**（或匹配 `wynnprism.dpdns.org/*`）
+3. 设置：**Edge Cache TTL = 6 个月（15811200 秒）**
+4. 保存
+→ 首次访问后视频被 CF 边缘节点缓存，之后同地区用户几乎秒开，也省 R2 请求配额。
+
+### C. 关掉 r2.dev（防白嫖 + 统一走自定义域）
+R2 bucket → 设置 → **R2.dev 子域 → Disallow**。
+
+> 仍偏慢？CF 免费层无国内优化节点。可选叠加 **腾讯云 EdgeOne** 免费 CDN 给 `wynnprism.dpdns.org` 加速（见「说明与提醒」末句）。
+
+---
+
 ## 说明与提醒
 - **速度**：免费域名 + Cloudflare 免费套餐，国内「能打开」，速度一般 1–3s，个别地区可能偏慢
   （CF 免费层无国内优化节点）。若追求更快，后续可叠加 **腾讯云 EdgeOne** 免费 CDN 加速该 R2 域。

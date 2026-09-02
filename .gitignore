@@ -24,6 +24,9 @@ raw-videos/
 preview-videos/
 preview-site/
 
+# R2 优化上传用的转码产物（已上传到 R2，勿提交）
+r2-optimized/
+
 # local env files (keep .env.example tracked)
 .env
 .env.local

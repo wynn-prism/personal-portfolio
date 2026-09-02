@@ -287,7 +287,7 @@ export default function Hero() {
               </div>
               <div className="hero-avatar-parallax" ref={parallaxRef}>
                 <div className="hero-avatar-image" ref={photoRef}>
-                  <img className="hero-avatar-img" src="/avatar.png" alt="个人形象" />
+                  <img className="hero-avatar-img" src="/avatar.png" alt="个人形象" fetchpriority="high" decoding="async" />
                 </div>
               </div>
             </div>
