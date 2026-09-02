@@ -7,6 +7,15 @@ import './Projects.css'
 const featuredProjects = [
   {
     num: '01',
+    title: '情感编码',
+    cat: '影像 / AR 物料',
+    year: '2024',
+    desc: '视频特效与 AR 物料卡片设计，围绕青春情感主题完成分镜、动效与宣发视觉。',
+    tags: ['视频特效', 'AR', '动态海报'],
+    images: ['/images/projects/project-08-1.jpg'],
+  },
+  {
+    num: '02',
     title: '顺韵 APP',
     cat: 'UI/UX 设计',
     year: '2024',
@@ -19,7 +28,7 @@ const featuredProjects = [
     ],
   },
   {
-    num: '02',
+    num: '03',
     title: '智龄学堂',
     cat: 'UI/UX 设计',
     year: '2025',
@@ -34,7 +43,7 @@ const featuredProjects = [
     ],
   },
   {
-    num: '03',
+    num: '04',
     title: '食蒜 · 小苏 IP',
     cat: '品牌 / IP 设计',
     year: '2025',
@@ -47,7 +56,7 @@ const featuredProjects = [
     ],
   },
   {
-    num: '04',
+    num: '05',
     title: '一封信的开始',
     cat: '网页 / 互动叙事',
     year: '2024',
@@ -60,7 +69,7 @@ const featuredProjects = [
     images: ['/images/projects/project-04-1.jpg'],
   },
   {
-    num: '05',
+    num: '06',
     title: '佛山醒狮',
     cat: '网页 / 非遗文化',
     year: '2023',
@@ -69,7 +78,7 @@ const featuredProjects = [
     images: ['/images/projects/project-05-1.jpg'],
   },
   {
-    num: '06',
+    num: '07',
     title: '春节 · 迎新',
     cat: 'UI / 节日运营',
     year: '2023',
@@ -78,22 +87,13 @@ const featuredProjects = [
     images: ['/images/projects/project-06-1.jpg'],
   },
   {
-    num: '07',
+    num: '08',
     title: '江南水乡',
     cat: '摄影 / 文创',
     year: '2024',
     desc: '杭州乌镇、西塘与西湖的摄影记录，延展为一套可邮寄的文旅明信片与文创物料。',
     tags: ['摄影', '文创设计', '明信片'],
     images: ['/images/projects/project-07-1.jpg'],
-  },
-  {
-    num: '08',
-    title: '情感编码',
-    cat: '影像 / AR 物料',
-    year: '2024',
-    desc: '视频特效与 AR 物料卡片设计，围绕青春情感主题完成分镜、动效与宣发视觉。',
-    tags: ['视频特效', 'AR', '动态海报'],
-    images: ['/images/projects/project-08-1.jpg'],
   },
 ]
 

@@ -316,6 +316,30 @@
   box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
 }
 
+.film-lightbox-placeholder {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.film-lightbox-placeholder img {
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #000;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+}
+
+.film-lightbox-placeholder p {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.62);
+}
+
 .film-lightbox-meta {
   display: flex;
   align-items: baseline;

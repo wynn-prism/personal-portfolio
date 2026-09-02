@@ -20,6 +20,10 @@ vite.config.js.timestamp-*.mjs
 # raw video sources (uploaded to Cloudflare R2, never deployed)
 raw-videos/
 
+# 临时在线预览用的产物：720p 压缩视频 + 发布目录（勿提交）
+preview-videos/
+preview-site/
+
 # local env files (keep .env.example tracked)
 .env
 .env.local
